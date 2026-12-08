@@ -3,16 +3,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.getElementById('intro-overlay');
     overlay.classList.add('active');
 
-    // Intro yazisi gozukur, sonra perde acilir
+    // Intro yazisi gozukur, sonra perde acilir.
+    // Sureler kisa tutuldu: perde ne kadar uzun kalirsa Speed Index o kadar kotu olur.
     setTimeout(() => {
         overlay.classList.add('open');
-    }, 1800);
+    }, 700);
 
     // Animasyon bitince overlay'i kaldir
     setTimeout(() => {
         overlay.classList.remove('active');
         overlay.classList.add('hidden');
-    }, 3200);
+    }, 1600);
 });
 
 // ==================== NAVBAR SCROLL ====================
@@ -194,7 +195,7 @@ async function loadAdminData() {
                     <div class="review-author">
                         <div class="review-avatar"><i class="fas fa-user"></i></div>
                         <div>
-                            <h4>${review.author}</h4>
+                            <h3>${review.author}</h3>
                             <span>Google Yorumu</span>
                         </div>
                     </div>

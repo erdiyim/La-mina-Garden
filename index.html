@@ -3,14 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google Analytics (GA4) - Tracking ID'yi kendi hesabınızla değiştirin -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
-    </script>
     <meta name="description" content="La'mina Garden - Başıbüyük'ün kalbinde doğayla iç içe semaver, mangal, piknik, havuz başı kahvaltı, özel loca ve organizasyon hizmetleri.">
     <meta name="keywords" content="La'mina Garden, Maltepe, Başıbüyük, semaver, mangal, piknik, havuz başı kahvaltı, düğün, nişan, kır düğünü, İstanbul">
     <title>La'mina Garden | Doğanın Kalbinde</title>
@@ -43,7 +35,7 @@
         "@type": "Restaurant",
         "name": "La'mina Garden",
         "description": "Başıbüyük'ün kalbinde doğayla iç içe semaver, mangal, piknik, havuz başı kahvaltı, özel loca ve organizasyon hizmetleri.",
-        "image": "img/hero-bg.jpeg",
+        "image": "https://laminagarden.net/img/hero-bg.jpeg",
         "url": "https://laminagarden.net",
         "telephone": "+905459711285",
         "address": {
@@ -84,10 +76,19 @@
         ]
     }
     </script>
-    <!-- Fonts & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Fonts & Icons: render engellemesin diye font tanımları satır içi, ikonlar sonradan yüklenir -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="image" href="img/hero-bg-mobile.webp" media="(max-width: 900px)" fetchpriority="high">
+    <link rel="preload" as="image" href="img/hero-bg.webp" media="(min-width: 901px)" fetchpriority="high">
+    <style>
+        @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+        @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+        @font-face{font-family:'Nunito';font-style:normal;font-weight:300 700;font-display:swap;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBXso.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+        @font-face{font-family:'Nunito';font-style:normal;font-weight:300 700;font-display:swap;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    </style>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin></noscript>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -143,7 +144,7 @@
             </div>
         </div>
         <div class="hero-scroll">
-            <a href="#about"><i class="fas fa-chevron-down"></i></a>
+            <a href="#about" aria-label="Aşağı kaydır: Hakkımızda"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
         </div>
     </section>
 
@@ -169,7 +170,7 @@
             <div class="about-grid">
                 <div class="about-image" data-animate>
                     <div class="img-loading-wrapper">
-                        <img src="img/mekan.jpeg" alt="La'mina Garden Mekân" style="width:100%; height:100%; object-fit:cover; border-radius:16px;" loading="lazy">
+                        <img src="img/mekan-600.webp" srcset="img/mekan-600.webp 600w, img/mekan-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="675" alt="La'mina Garden Mekân" style="width:100%; height:100%; object-fit:cover; border-radius:16px;" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="about-text" data-animate>
@@ -340,8 +341,8 @@
                     <span class="cd-label" data-tr="Saniye" data-en="Seconds">Saniye</span>
                 </div>
             </div>
-            <a href="https://wa.me/905459711285?text=Merhaba,%20etkinlik%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="countdown-cta" data-tr="<i class='fab fa-whatsapp'></i> Rezervasyon Yap" data-en="<i class='fab fa-whatsapp'></i> Book Now">
-                <i class="fab fa-whatsapp"></i> Rezervasyon Yap
+            <a href="https://wa.me/905459711285?text=Merhaba,%20etkinlik%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="countdown-cta" data-tr="<i class='fab fa-whatsapp'></i> Etkinlik İçin Yer Ayırt" data-en="<i class='fab fa-whatsapp'></i> Book for the Event">
+                <i class="fab fa-whatsapp"></i> Etkinlik İçin Yer Ayırt
             </a>
         </div>
     </div>
@@ -391,7 +392,7 @@
                     <div class="review-author">
                         <div class="review-avatar"><i class="fas fa-user"></i></div>
                         <div>
-                            <h4>Rozerin Can</h4>
+                            <h3>Rozerin Can</h3>
                             <span>Google Yorumu</span>
                         </div>
                     </div>
@@ -404,7 +405,7 @@
                     <div class="review-author">
                         <div class="review-avatar"><i class="fas fa-user"></i></div>
                         <div>
-                            <h4>Sevda Demir</h4>
+                            <h3>Sevda Demir</h3>
                             <span>Google Yorumu</span>
                         </div>
                     </div>
@@ -417,7 +418,7 @@
                     <div class="review-author">
                         <div class="review-avatar"><i class="fas fa-user"></i></div>
                         <div>
-                            <h4>Murat Aktaş</h4>
+                            <h3>Murat Aktaş</h3>
                             <span>Google Yorumu</span>
                         </div>
                     </div>
@@ -430,7 +431,7 @@
                     <div class="review-author">
                         <div class="review-avatar"><i class="fas fa-user"></i></div>
                         <div>
-                            <h4>Mustafa Gözde Kara</h4>
+                            <h3>Mustafa Gözde Kara</h3>
                             <span>Google Yorumu</span>
                         </div>
                     </div>
@@ -443,7 +444,7 @@
                     <div class="review-author">
                         <div class="review-avatar"><i class="fas fa-user"></i></div>
                         <div>
-                            <h4>Muhammed Efe Niğdelioğlu</h4>
+                            <h3>Muhammed Efe Niğdelioğlu</h3>
                             <span>Google Yorumu</span>
                         </div>
                     </div>
@@ -456,7 +457,7 @@
                     <div class="review-author">
                         <div class="review-avatar"><i class="fas fa-user"></i></div>
                         <div>
-                            <h4>Bülent Altınbaş</h4>
+                            <h3>Bülent Altınbaş</h3>
                             <span>Google Yorumu</span>
                         </div>
                     </div>
@@ -623,28 +624,28 @@
                     <div class="contact-item">
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
-                            <h4>Adres</h4>
+                            <h3>Adres</h3>
                             <p>Başıbüyük, Hilal Sk. No:14,<br>34858 Maltepe/İstanbul</p>
                         </div>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-phone-alt"></i>
                         <div>
-                            <h4>Telefon</h4>
+                            <h3>Telefon</h3>
                             <p><a href="tel:+905459711285">0(545) 971 12 85</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
                         <i class="fab fa-instagram"></i>
                         <div>
-                            <h4>Instagram</h4>
+                            <h3>Instagram</h3>
                             <p><a href="https://www.instagram.com/laminagarden/" target="_blank" rel="noopener">@laminagarden</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
                         <i class="fab fa-whatsapp"></i>
                         <div>
-                            <h4>WhatsApp Rezervasyon</h4>
+                            <h3>WhatsApp Rezervasyon</h3>
                             <p><a href="https://wa.me/905459711285?text=Merhaba,%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile Yazın</a></p>
                         </div>
                     </div>
@@ -659,26 +660,26 @@
                         <h3><i class="fas fa-calendar-check" style="color:var(--gold);"></i> <span data-tr="Hızlı Rezervasyon" data-en="Quick Reservation">Hızlı Rezervasyon</span></h3>
                         <div class="form-row">
                             <div class="form-group">
-                                <label data-tr="Adınız Soyadınız" data-en="Full Name">Adınız Soyadınız</label>
+                                <label for="rezName" data-tr="Adınız Soyadınız" data-en="Full Name">Adınız Soyadınız</label>
                                 <input type="text" id="rezName" placeholder="Adınız Soyadınız" data-tr="Adınız Soyadınız" data-en="Your full name">
                             </div>
                             <div class="form-group">
-                                <label data-tr="Telefon" data-en="Phone">Telefon</label>
+                                <label for="rezPhone" data-tr="Telefon" data-en="Phone">Telefon</label>
                                 <input type="tel" id="rezPhone" placeholder="05XX XXX XX XX" data-tr="05XX XXX XX XX" data-en="05XX XXX XX XX">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label data-tr="Tarih" data-en="Date">Tarih</label>
+                                <label for="rezDate" data-tr="Tarih" data-en="Date">Tarih</label>
                                 <input type="date" id="rezDate">
                             </div>
                             <div class="form-group">
-                                <label data-tr="Kişi Sayısı" data-en="Number of Guests">Kişi Sayısı</label>
+                                <label for="rezGuests" data-tr="Kişi Sayısı" data-en="Number of Guests">Kişi Sayısı</label>
                                 <input type="number" id="rezGuests" placeholder="Örn: 10" min="1" data-tr="Örn: 10" data-en="e.g. 10">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label data-tr="Hizmet Türü" data-en="Service Type">Hizmet Türü</label>
+                            <label for="rezService" data-tr="Hizmet Türü" data-en="Service Type">Hizmet Türü</label>
                             <select id="rezService">
                                 <option value="Kahvaltı" data-tr="Havuz Başı Kahvaltı" data-en="Poolside Breakfast">Havuz Başı Kahvaltı</option>
                                 <option value="Mangal" data-tr="Mangal & Piknik" data-en="BBQ & Picnic">Mangal & Piknik</option>
@@ -691,7 +692,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label data-tr="Notunuz (opsiyonel)" data-en="Notes (optional)">Notunuz (opsiyonel)</label>
+                            <label for="rezNotes" data-tr="Notunuz (opsiyonel)" data-en="Notes (optional)">Notunuz (opsiyonel)</label>
                             <textarea id="rezNotes" rows="3" placeholder="Özel isteklerinizi yazabilirsiniz..." data-tr="Özel isteklerinizi yazabilirsiniz..." data-en="Write your special requests..."></textarea>
                         </div>
                         <button class="btn-reservation" id="rezSubmit">
@@ -742,8 +743,8 @@
                     <p><i class="fas fa-map-marker-alt"></i> Başıbüyük, Hilal Sk. No:14, Maltepe</p>
                     <p><i class="fas fa-phone-alt"></i> 0(545) 971 12 85</p>
                     <div class="footer-socials">
-                        <a href="https://www.instagram.com/laminagarden/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/905459711285" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/laminagarden/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/905459711285" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -755,9 +756,9 @@
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
-        <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
-        <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Kapat"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Önceki fotoğraf"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button class="lightbox-next" id="lightboxNext" aria-label="Sonraki fotoğraf"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
         <img src="" alt="" class="lightbox-img" id="lightboxImg">
     </div>
 
@@ -800,7 +801,7 @@
     </div>
 
     <!-- WhatsApp Floating Button -->
-    <a href="javascript:void(0)" class="whatsapp-float" id="whatsappToggle" aria-label="WhatsApp ile iletişime geçin">
+    <a href="https://wa.me/905459711285" class="whatsapp-float" id="whatsappToggle" aria-label="WhatsApp ile iletişime geçin">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -812,7 +813,7 @@
                 <h4>La'mina Garden</h4>
                 <span data-tr="Genellikle hemen yanıt verir" data-en="Usually replies instantly">Genellikle hemen yanıt verir</span>
             </div>
-            <button class="whatsapp-popup-close" id="whatsappClose"><i class="fas fa-times"></i></button>
+            <button class="whatsapp-popup-close" id="whatsappClose" aria-label="Kapat"><i class="fas fa-times" aria-hidden="true"></i></button>
         </div>
         <div class="whatsapp-popup-body">
             <div class="whatsapp-popup-msg">
@@ -820,18 +821,14 @@
                 <span class="msg-time" id="wpMsgTime"></span>
             </div>
             <div class="whatsapp-popup-input">
-                <input type="text" id="wpMessageInput" placeholder="Mesajınızı yazın..." data-tr="Mesajınızı yazın..." data-en="Type your message...">
-                <button id="wpSendBtn"><i class="fas fa-paper-plane"></i></button>
+                <input type="text" id="wpMessageInput" aria-label="Mesajınız" placeholder="Mesajınızı yazın..." data-tr="Mesajınızı yazın..." data-en="Type your message...">
+                <button id="wpSendBtn" aria-label="Mesajı WhatsApp'ta gönder"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
             </div>
         </div>
     </div>
 
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-    <script src="js/firebase-config.js"></script>
-    <script src="js/main.js"></script>
+    <!-- Ana sitede Firebase SDK yerine Firestore REST ile salt okuma (admin paneli SDK'yı kullanmaya devam eder) -->
+    <script src="js/data-public.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>

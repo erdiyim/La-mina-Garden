@@ -1,15 +1,15 @@
-const CACHE_NAME = 'lamina-garden-v1';
+const CACHE_NAME = 'lamina-garden-v2';
+// Ses dosyası (3,5 MB) bilerek önbelleğe alınmıyor: her ziyaretçiye baştan indirtmeye değmez.
 const ASSETS_TO_CACHE = [
     '/',
     '/index.html',
     '/css/style.css',
     '/js/main.js',
-    '/js/firebase-config.js',
+    '/js/data-public.js',
     '/img/favicon.jpg',
-    '/img/hero-bg.jpeg',
-    '/img/mekan.jpeg',
-    '/audio/ambient.mp3',
-    'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap',
+    '/img/hero-bg.webp',
+    '/img/hero-bg-mobile.webp',
+    '/img/mekan-600.webp',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css'
 ];
 
