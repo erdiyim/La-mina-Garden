@@ -1,21 +1,3 @@
-// ==================== INTRO CURTAIN ====================
-document.addEventListener('DOMContentLoaded', () => {
-    const overlay = document.getElementById('intro-overlay');
-    overlay.classList.add('active');
-
-    // Intro yazisi gozukur, sonra perde acilir.
-    // Sureler kisa tutuldu: perde ne kadar uzun kalirsa Speed Index o kadar kotu olur.
-    setTimeout(() => {
-        overlay.classList.add('open');
-    }, 700);
-
-    // Animasyon bitince overlay'i kaldir
-    setTimeout(() => {
-        overlay.classList.remove('active');
-        overlay.classList.add('hidden');
-    }, 1600);
-});
-
 // ==================== NAVBAR SCROLL ====================
 const navbar = document.getElementById('navbar');
 
@@ -341,10 +323,6 @@ document.getElementById('langToggle').addEventListener('click', () => {
     const toggle = document.getElementById('langToggle');
     toggle.querySelector('.lang-flag').textContent = currentLang === 'tr' ? 'EN' : 'TR';
     toggle.title = currentLang === 'tr' ? 'Switch to English' : 'Türkçe\'ye geç';
-
-    // Intro subtitle
-    const introSub = document.querySelector('.intro-subtitle');
-    if (introSub) introSub.textContent = currentLang === 'tr' ? 'Doğanın Kalbinde' : 'In the Heart of Nature';
 
     // data-tr / data-en olan tüm elementleri güncelle
     document.querySelectorAll('[data-tr][data-en]').forEach(el => {

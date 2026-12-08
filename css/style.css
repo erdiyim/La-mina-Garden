@@ -265,100 +265,6 @@ img {
     padding: 0 20px;
 }
 
-/* ==================== INTRO OVERLAY ==================== */
-.intro-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-}
-
-.intro-overlay.active {
-    pointer-events: all;
-}
-
-.curtain {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 50%;
-    background: var(--green-dark);
-    transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
-    z-index: 1;
-}
-
-.curtain-top {
-    top: 0;
-    transform: translateY(0);
-    background: linear-gradient(180deg, #0f2b0c 0%, var(--green-dark) 100%);
-}
-
-.curtain-bottom {
-    bottom: 0;
-    transform: translateY(0);
-    background: linear-gradient(0deg, #0f2b0c 0%, var(--green-dark) 100%);
-}
-
-.intro-overlay.open .curtain-top {
-    transform: translateY(-100%);
-}
-
-.intro-overlay.open .curtain-bottom {
-    transform: translateY(100%);
-}
-
-.intro-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    color: var(--white);
-    transition: opacity 0.6s ease;
-}
-
-.intro-overlay.open .intro-content {
-    opacity: 0;
-}
-
-.intro-leaf {
-    font-size: 2rem;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 12px;
-    animation: leafSway 2s ease-in-out infinite;
-}
-
-@keyframes leafSway {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
-}
-
-.intro-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.intro-subtitle {
-    font-family: 'Nunito', sans-serif;
-    font-size: clamp(0.9rem, 2vw, 1.2rem);
-    font-weight: 300;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-}
-
-.intro-overlay.hidden {
-    display: none;
-}
-
 /* ==================== NAVBAR ==================== */
 .navbar {
     position: fixed;
@@ -2542,9 +2448,5 @@ img {
 
     .gallery-placeholder {
         height: 220px;
-    }
-
-    .intro-title {
-        font-size: 2.2rem;
     }
 }
