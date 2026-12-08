@@ -303,9 +303,11 @@ document.addEventListener('keydown', (e) => {
 function initLightboxClicks() {
     lightboxImages = [];
     document.querySelectorAll('.gallery-item img').forEach((img, i) => {
-        lightboxImages.push(img.src);
+        // Izgarada küçük görsel, lightbox'ta varsa büyük sürüm (data-full) açılır
+        const full = img.dataset.full || img.src;
+        lightboxImages.push(full);
         img.style.cursor = 'pointer';
-        img.addEventListener('click', () => openLightbox(img.src, i));
+        img.addEventListener('click', () => openLightbox(full, i));
     });
 }
 
