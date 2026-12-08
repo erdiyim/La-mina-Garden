@@ -578,20 +578,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     } catch(e) {}
 
-    // Admin etkinliği yoksa sabit Hıdırellez etkinliğini kullan
-    if (!targetDate) {
-        const now = new Date();
-        let year = now.getFullYear();
-        // Hıdırellez her yıl 5 Mayıs
-        targetDate = new Date(year, 4, 5, 20, 0, 0); // 5 Mayıs saat 20:00
-        if (targetDate < now) {
-            targetDate = new Date(year + 1, 4, 5, 20, 0, 0);
-        }
-        eventName = 'Hıdırellez Gecesi';
-    }
-
-    // Etkinlik geçmişse banner'ı gösterme
-    if (targetDate <= new Date()) {
+    // Admin panelinden eklenmiş gelecek bir etkinlik yoksa geri sayım gösterilmez
+    if (!targetDate || targetDate <= new Date()) {
         banner.style.display = 'none';
         return;
     }
